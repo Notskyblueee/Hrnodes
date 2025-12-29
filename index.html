@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HR Nodes • Premium Hosting</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#22c55e;
+  --purple:#a855f7;
+  --bg:#0a0f14;
+  --card:#111827;
+  --border:#1f2937;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* ===== NAVBAR ===== */
+header{
+  position:relative;
+  display:flex;
+  align-items:center;
+  padding:18px 40px;
+  background:#0b0f14;
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-size:22px;
+  font-weight:700;
+  color:var(--green);
+}
+nav{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:14px;
+}
+nav a{
+  text-decoration:none;
+  font-weight:600;
+  padding:8px 20px;
+  border-radius:8px;
+  background:var(--green);
+  color:#06210f;
+  transition:.3s;
+  cursor:pointer;
+}
+nav a:hover{
+  transform:scale(1.05);
+  opacity:.85;
+  background:linear-gradient(90deg,var(--green),#16a34a);
+  box-shadow:0 0 10px var(--green)50,0 0 20px var(--green)30;
+}
+
+/* ===== PAGES ===== */
+.page{display:none;}
+.page.active{display:block;}
+
+/* HERO */
+.hero{
+  padding:120px 40px;
+  text-align:center;
+  background:
+    radial-gradient(circle at center, rgba(34,197,94,.18), transparent 60%);
+}
+.hero h1{
+  font-size:46px;
+  margin-bottom:15px;
+}
+.hero p{
+  max-width:760px;
+  margin:auto;
+  color:var(--muted);
+  font-size:18px;
+}
+.hero-buttons{
+  margin-top:30px;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+}
+.hero-buttons button{
+  background:var(--green);
+  color:#06210f;
+  border:none;
+  padding:12px 20px;
+  border-radius:8px;
+  font-weight:600;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+.hero-buttons button:hover{
+  transform:scale(1.05);
+  background:linear-gradient(90deg,var(--green),#16a34a);
+  box-shadow:0 0 15px var(--green)80, 0 0 30px var(--green)40;
+}
+
+/* ===== CARDS ===== */
+section{padding:80px 50px;}
+section h2 {margin-bottom:40px; color:var(--green); font-size:28px; text-align:center;}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  padding:0 20px;
+}
+.card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+  color:var(--text);
+  text-align:center;
+  position:relative;
+  transition:0.3s;
+}
+.card:hover {
+  transform:scale(1.05);
+  box-shadow:0 0 20px var(--green)80, 0 0 40px var(--green)40;
+  border-color:var(--green);
+}
+.card h3 {margin-bottom:10px; color:var(--green);}
+.card p {margin-bottom:15px; font-size:18px;}
+.card ul {list-style:none; padding:0; margin-bottom:15px; text-align:left;}
+.card ul li {margin:6px 0;}
+.card button {
+  background:var(--green);
+  color:#06210f;
+  border:none;
+  padding:10px 16px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:15px;
+  transition:0.3s;
+}
+.card button:hover {
+  transform:scale(1.05);
+  background:linear-gradient(90deg,var(--green),#16a34a);
+  box-shadow:0 0 15px var(--green)80, 0 0 30px var(--green)40;
+}
+
+/* glow effects */
+.glow { box-shadow:0 0 20px var(--green)60,0 0 40px var(--green)30; }
+.glow-popular { box-shadow:0 0 25px var(--purple)80,0 0 50px var(--purple)50; border:1px solid var(--purple); }
+.badge {
+  position:absolute;
+  top:-10px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--purple);
+  color:white;
+  font-size:12px;
+  font-weight:700;
+  padding:3px 10px;
+  border-radius:12px;
+  text-transform:uppercase;
+  box-shadow:0 0 10px var(--purple);
+}
+
+/* FOOTER */
+footer{
+  background:#020617;
+  text-align:center;
+  padding:22px;
+  color:#9ca3af;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">HR Nodes</div>
+  <nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('game')">Game Plans</a>
+    <a onclick="showPage('vps')">VPS Plans</a>
+    <a onclick="showPage('vds')">VDS Plans</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="hero">
+    <h1>Premium Hosting Without Limits</h1>
+    <p>
+      HR Nodes provides ultra-fast Game Hosting, VPS & VDS powered by OVH Singapore
+      with enterprise-grade Anti-DDoS protection.
+    </p>
+    <div class="hero-buttons">
+      <button onclick="window.open('https://discord.gg/VgnVmXYdvr','_blank')">Discord</button>
+      <button onclick="window.open('https://dash.hrnodes.xyz/dashboard','_blank')">Free Dashboard</button>
+    </div>
+  </div>
+
+  <section>
+    <h2>Why HR Nodes?</h2>
+    <div class="cards">
+      <div class="card">✔ NVMe Speed</div>
+      <div class="card">✔ OVH Anti-DDoS</div>
+      <div class="card">✔ Unlimited Slots</div>
+      <div class="card">✔ Instant Setup</div>
+      <div class="card">✔ 24/7 Support</div>
+      <div class="card">✔ 99.99% Uptime</div>
+    </div>
+  </section>
+</div>
+
+<!-- GAME PLANS -->
+<div id="game" class="page">
+  <section>
+    <h2>🎮 Game Hosting Plans</h2>
+    <div class="cards">
+      <div class="card glow">
+        <h3>DIRT</h3>
+        <p><strong>₹45 / $0.55</strong></p>
+        <ul>
+          <li>✔ Resources: 100%</li>
+          <li>✔ RAM: 2GB</li>
+          <li>✔ Storage: 6GB NVMe SSD</li>
+          <li>✔ Backup: 1 Cloud Backup</li>
+          <li>✔ Security: DDoS Protection</li>
+        </ul>
+        <button onclick="window.open('https://discord.gg/ftY4FBHkbv','_blank')">Create A Ticket To Purchase</button>
+      </div>
+      <div class="card">
+        <h3>STONE</h3>
+        <p><strong>₹120 / $1.20</strong></p>
+        <ul>
+          <li>✔ Resources: 170%</li>
+          <li>✔ RAM: 6GB</li>
+          <li>✔ Storage: 10GB NVMe SSD</li>
+          <li>✔ Backup: 3 Cloud Backups</li>
+          <li>✔ Security: DDoS Protection</li>
+        </ul>
+        <button onclick="window.open('https://discord.gg/ftY4FBHkbv','_blank')">Create A Ticket To Purchase</button>
+      </div>
+      <div class="card">
+        <h3>ICE</h3>
+        <p><strong>₹160 / $1.80</strong></p>
+        <ul>
+          <li>✔ Resources: 200%</li>
+          <li>✔ RAM: 8GB</li>
+          <li>✔ Storage: 20GB NVMe SSD</li>
+          <li>✔ Backup: 5 Cloud Backups</li>
+          <li>✔ Security: DDoS Protection</li>
+        </ul>
+        <button onclick="window.open('https://discord.gg/ftY4FBHkbv','_blank')">Create A Ticket To Purchase</button>
+      </div>
+      <div class="card">
+        <h3>EMERALD</h3>
+        <p><strong>₹250 / $2.60</strong></p>
+        <ul>
+          <li>✔ Resources: 250%</li>
+          <li>✔ RAM: 12GB</li>
+          <li>✔ Storage: 30GB NVMe SSD</li>
+          <li>✔ Backup: 4 Cloud Backups</li>
+          <li>✔ Security: DDoS Protection</li>
+        </ul>
+        <button onclick="window.open('https://discord.gg/ftY4FBHkbv','_blank')">Create A Ticket To Purchase</button>
+      </div>
+      <div class="card">
+        <h3>GOLD</h3>
+        <p><strong>₹500 / $5.50</strong></p>
+        <ul>
+          <li>✔ Resources: 500%</li>
+          <li>✔ RAM: 16GB</li>
+          <li>✔ Storage: 50GB NVMe SSD</li>
+          <li>✔ Backup: 15 Cloud Backups</li>
+          <li>✔ Security: DDoS Protection</li>
+        </ul>
+        <button onclick="window.open('https://discord.gg/ftY4FBHkbv','_blank')">Create A Ticket To Purchase</button>
+      </div>
+      <div class="card">
+        <h3>DIAMOND</h3>
+        <p><strong>₹1000 / $10.50</strong></p>
+        <ul>
+          <li>✔ Resources: 600%</li>
+          <li>✔ RAM: 20GB</li>
+          <li>✔ Storage: 100GB NVMe SSD</li>
+          <li>✔ Backup: 20 Cloud Backups</li>
+          <li>✔ Security: DDoS Protection</li>
+        </ul>
+        <button onclick="window.open('https://discord.gg/ftY4FBHkbv','_blank')">Create A Ticket To Purchase</button>
+      </div>
+      <div class="card glow-popular">
+        <span class="badge">Most Popular</span>
+        <h3>NETHERITE</h3>
+        <p><strong>₹1200 / $12.50</strong></p>
+        <ul>
+          <li>✔ Resources: 700%</li>
+          <li>✔ RAM: 40GB</li>
+          <li>✔ Storage: 150GB NVMe SSD</li>
+          <li>✔ Backup: 25 Cloud Backups</li>
+          <li>✔ Security: DDoS Protection</li>
+        </ul>
+        <button onclick="window.open('https://discord.gg/ftY4FBHkbv','_blank')">Create A Ticket To Purchase</button>
+      </div>
+      <div class="card">
+        <h3>BEDROCK</h3>
+        <p><strong>₹1500 / $15.50</strong></p>
+        <ul>
+          <li>✔ Resources: INFINITY%</li>
+          <li>✔ RAM: INFINITY</li>
+          <li>✔ Storage: INFINITY</li>
+          <li>✔ Backup: 30 Cloud Backups</li>
+          <li>✔ Security: DDoS Protection</li>
+        </ul>
+        <button onclick="window.open('https://discord.gg/ftY4FBHkbv','_blank')">Create A Ticket To Purchase</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- VPS PLANS -->
+<div id="vps" class="page">
+  <section>
+    <h2>☁️ VPS Plans</h2>
+    <div class="cards">
+      <div class="card glow">
+        <h3>Starter</h3>
+        <p><strong>₹600</strong></p>
+        <ul>
+          <li>✔ RAM: 8GB</li>
+          <li>✔ CPU: 2 Core</li>
+          <li>✔ Storage: 50GB NVMe SSD</li>
+          <li>✔ IPv4: 1</li>
+          <li>✔ Bandwidth: 400 Mbps</li>
+        </ul>
+        <button onclick="window.open('https://discord.gg/ftY4FBHkbv','_blank')">Create A Ticket To Purchase</button>
+      </div>
+      <div class="card glow-popular">
+        <span class="badge">Most Popular</span>
+        <h3>Performance</h3>
+        <p><strong>₹900</strong></p>
+        <ul>
+          <li>✔ RAM: 12GB</li>
+          <li>✔ CPU: 3 Core</li>
+          <li>✔ Storage: 100GB NVMe SSD</li>
+          <li>✔ IPv4: 1</li>
+          <li>✔ Bandwidth: 1 Gbps</li>
+        </ul>
+        <button onclick="window.open('https://discord.gg/ftY4FBHkbv','_blank')">Create A Ticket To Purchase</button>
+      </div>
+      <div class="card">
+        <h3>Ultra Boost</h3>
+        <p><strong>₹1500</strong></p>
+        <ul>
+          <li>✔ RAM: 24GB</li>
+          <li>✔ CPU: 4 Core</li>
+          <li>✔ Storage: 150GB NVMe SSD</li>
+          <li>✔ IPv4: 1</li>
+          <li>✔ Bandwidth: 1.5 Gbps</li>
+        </ul>
+        <button onclick="window.open('https://discord.gg/ftY4FBHkbv','_blank')">Create A Ticket To Purchase</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- VDS PLANS -->
+<div id="vds" class="page">
+  <section>
+    <h2>🖥 VDS Plans</h2>
+    <div class="cards">
+      <div class="card glow">
+        <h3>Pro Max</h3>
+        <p><strong>₹2500</strong></p>
+        <ul>
+          <li>✔ RAM: 16GB</li>
+          <li>✔ CPU: Intel Xeon 4c/8t</li>
+          <li>✔ Storage: 2× 2TB HDD</li>
+          <li>✔ IPv4: 1</li>
+          <li>✔ Bandwidth: 300 Mbps</li>
+        </ul>
+        <button onclick="window.open('https://discord.gg/ftY4FBHkbv','_blank')">Create A Ticket To Purchase</button>
+      </div>
+      <div class="card glow-popular">
+        <span class="badge">Most Popular</span>
+        <h3>Pro Max+</h3>
+        <p><strong>₹3200</strong></p>
+        <ul>
+          <li>✔ RAM: 32GB</li>
+          <li>✔ CPU: Intel Xeon 4c/8t</li>
+          <li>✔ Storage: 2× 450GB SSD NVMe</li>
+          <li>✔ IPv4: 1</li>
+          <li>✔ Bandwidth: 300 Mbps</li>
+        </ul>
+        <button onclick="window.open('https://discord.gg/ftY4FBHkbv','_blank')">Create A Ticket To Purchase</button>
+      </div>
+      <div class="card">
+        <h3>Titan</h3>
+        <p><strong>₹3600</strong></p>
+        <ul>
+          <li>✔ RAM: 64GB</li>
+          <li>✔ CPU: Intel Xeon 4c/8t</li>
+          <li>✔ Storage: 2× 450GB SSD NVMe</li>
+          <li>✔ IPv4: 1</li>
+          <li>✔ Bandwidth: 300 Mbps</li>
+        </ul>
+        <button onclick="window.open('https://discord.gg/ftY4FBHkbv','_blank')">Create A Ticket To Purchase</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>© 2025 HR Nodes — Hosting Your Dreams</footer>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
